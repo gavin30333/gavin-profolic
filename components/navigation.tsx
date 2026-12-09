@@ -14,13 +14,16 @@ export function Navigation() {
             首页
           </a>
           <a href="#about" className="text-[18px] font-bold leading-[20px] text-[#0d277c] hover:opacity-70 transition-opacity">
-            关于我
+            学业
+          </a>
+          <a href="#skills" className="text-[18px] font-bold leading-[20px] text-[#0d277c] hover:opacity-70 transition-opacity">
+            能力
           </a>
           <a href="#portfolio" className="text-[18px] font-bold leading-[20px] text-[#0d277c] hover:opacity-70 transition-opacity">
-            精选作品
+            项目
           </a>
           <a href="#experience" className="text-[18px] font-bold leading-[20px] text-[#0d277c] hover:opacity-70 transition-opacity">
-            工作经验
+            实习
           </a>
           <button className="flex items-center gap-1 text-[18px] font-bold leading-[20px] text-[#0d277c] hover:opacity-70 transition-opacity">
             更多
@@ -28,8 +31,10 @@ export function Navigation() {
           </button>
         </div>
 
-        <Button className="bg-[#0d277c] text-white hover:bg-[#0a2266] rounded-sm px-5 h-12 min-w-[48px] flex-shrink-0">
+        <Button asChild className="bg-[#0d277c] text-white hover:bg-[#0a2266] rounded-sm px-5 h-12 min-w-[48px] flex-shrink-0">
+          <a href="mailto:18033082459@163.com" aria-label="发送邮件给陈家源">
           <Mail className="w-10 h-10" strokeWidth={2.5} />
+          </a>
         </Button>
       </nav>
     </div>

@@ -3,13 +3,7 @@ import type { Metadata } from "next"
 
 import "./globals.css"
 
-import { Onest, Geist_Mono as V0_Font_Geist_Mono } from "next/font/google"
-
-// Initialize fonts
-const _geistMono = V0_Font_Geist_Mono({
-  subsets: ["latin"],
-  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
-})
+import { Onest } from "next/font/google"
 
 // Initialize Onest font with weights 500 and 700
 const onest = Onest({
@@ -19,8 +13,8 @@ const onest = Onest({
 })
 
 export const metadata: Metadata = {
-  title: "Paperfolio - Portfolio Landing Page",
-  description: "A playful portfolio landing page",
+  title: "陈家源 - 前端开发个人主页",
+  description: "陈家源的前端开发、AI Agent 全栈实践、实习经历与项目作品展示。",
   generator: "v0.app",
 }
 
@@ -30,7 +24,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
+    <html lang="zh-CN">
       <body className={`${onest.variable} font-sans antialiased overflow-x-hidden`}>{children}</body>
     </html>
   )

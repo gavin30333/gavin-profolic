@@ -1,90 +1,57 @@
-import { Mail } from 'lucide-react'
-import { Button } from "@/components/ui/button"
-import Image from "next/image"
-
 export function ServicesSection() {
-  const services = [
+  const skills = [
     {
-      title: "网页设计",
-      description: "打造现代化、响应式的网站，让您的业务在数字世界中展现最佳形象。",
-      image: "/images/web-design.svg",
+      title: "前端工程",
+      description: "熟悉 HTML、CSS、JavaScript/ES6、TypeScript，掌握 React、Vue3、Umi、Pinia、Vite、Webpack 等前端开发与工程化能力。",
     },
     {
-      title: "UI/UX设计",
-      description: "以用户为中心的设计理念，创造直观、易用的界面和流畅的交互体验。",
-      image: "/images/ui-ux-design.svg",
+      title: "跨端与体验",
+      description: "实践过 Taro 跨端框架、飞书环境移动端开发、弱网重试、骨架屏、图片预加载、虚拟列表和滚动性能优化。",
     },
     {
-      title: "产品设计",
-      description: "从概念到落地，全方位打造用户喜爱且具有商业价值的产品。",
-      image: "/images/product-design.svg",
+      title: "全栈链路",
+      description: "掌握 Spring Boot、MyBatis-Plus、MySQL、Redis、Docker、Nginx，能独立完成后端接口、数据库设计和部署链路。",
     },
     {
-      title: "用户研究",
-      description: "深入了解用户需求和行为，为设计决策提供数据支撑和洞察。",
-      image: "/images/user-research.svg",
+      title: "AI 工程实践",
+      description: "熟悉 Prompt 工程、Cursor、Claude Code、MCP、Skill、SDD 规约编程，能把 AI 工具融入需求拆解和开发提效。",
     },
     {
-      title: "动态图形",
-      description: "创意十足的动画和动态效果，让您的品牌更具吸引力和记忆点。",
-      image: "/images/motion-graphics.svg",
+      title: "质量与监控",
+      description: "实践过权限控制、异常捕获、错误处理、Sentry 上报、降级兜底、缓存策略和线上稳定性保障。",
+    },
+    {
+      title: "产品协作",
+      description: "经历需求评审、开发、测试、上线全链路，能和产品、设计、后端、测试协作推进真实业务落地。",
     },
   ]
 
   return (
-    <section className="bg-white py-16 md:py-24">
+    <section id="skills" className="bg-white py-16 md:py-24">
       <div className="container mx-auto px-4">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12 md:mb-16">
             <h2 className="text-4xl md:text-[52px] md:leading-[60px] font-bold mb-4">
-              我的广泛 <span className="bg-[#ad4422] text-white px-3 py-1 inline-block">服务范围</span>
+              能力 <span className="bg-[#ad4422] text-white px-3 py-1 inline-block">结构</span>
             </h2>
             <p className="text-gray-600 text-base md:text-lg font-medium leading-relaxed md:leading-[30px] max-w-2xl mx-auto">
-              提供全方位的专业设计服务，帮助您在数字领域取得成功。
+              从页面开发到业务链路，从跨端体验到 AI 工程化，能力组合服务于真实产品交付。
             </p>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {services.map((service, index) => (
+            {skills.map((skill, index) => (
               <div
-                key={index}
-                className="bg-white border-[3px] border-[#0d277c] rounded-[32px] overflow-hidden hover:translate-y-[-4px] hover:shadow-[8px_8px_0px_0px_rgba(13,39,124,1)] transition-all duration-300 min-h-[480px] flex flex-col group"
+                key={skill.title}
+                className="bg-white border-[3px] border-[#0d277c] rounded-[24px] p-8 min-h-[250px] hover:translate-y-[-4px] hover:shadow-[8px_8px_0px_0px_rgba(13,39,124,1)] transition-all duration-300"
               >
-                <div className="mb-6 -mx-[3px] -mt-[3px] overflow-hidden rounded-t-[29px]">
-                  <Image
-                    src={service.image || "/placeholder.svg"}
-                    alt={service.title}
-                    width={382}
-                    height={328}
-                    className="w-full h-auto rounded-t-[29px] group-hover:scale-110 transition-transform duration-500 ease-out"
-                  />
+                <div className="w-14 h-14 bg-[#00a0e2] border-[3px] border-[#0d277c] rounded-xl flex items-center justify-center text-white font-bold text-xl mb-6">
+                  {String(index + 1).padStart(2, "0")}
                 </div>
-                <div className="px-8 pb-8 flex-1 flex flex-col">
-                  <h3 className="text-[28px] leading-[40px] font-bold mb-3 text-[#0d277c]">{service.title}</h3>
-                  <p className="text-[18px] leading-[30px] font-medium text-gray-600">{service.description}</p>
-                </div>
+                <h3 className="text-[26px] leading-[34px] font-bold mb-3 text-[#0d277c]">{skill.title}</h3>
+                <p className="text-[17px] leading-[29px] font-medium text-gray-600">{skill.description}</p>
               </div>
             ))}
-
-            <div className="bg-[#00a0e2] border-[3px] border-[#0d277c] rounded-[32px] p-8 md:p-12 flex flex-col items-center justify-center text-center hover:translate-y-[-4px] transition-transform min-h-[480px] relative shadow-[8px_8px_0px_0px_rgba(13,39,124,1)]">
-              <div className="mb-8">
-                <Image
-                  src="/images/get-in-touch.svg"
-                  alt="联系我"
-                  width={92}
-                  height={92}
-                  className="w-[92px] h-[92px]"
-                />
-              </div>
-              <h3 className="text-[28px] leading-[40px] font-bold mb-4 text-white">联系我们</h3>
-              <p className="text-[18px] leading-[30px] font-medium text-white mb-8">
-                需要其他服务？随时联系我，我很可能会帮到您！
-              </p>
-              <Button className="bg-[#0d277c] text-white hover:bg-[#0a2266] rounded-[16px] px-12 py-6 font-medium text-[18px] w-full max-w-[340px] h-[64px]">
-                <Mail className="w-5 h-5 mr-2" />
-                联系我
-              </Button>
-            </div>
           </div>
         </div>
       </div>

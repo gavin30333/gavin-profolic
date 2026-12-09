@@ -1,110 +1,59 @@
-import { Pencil } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { NewsletterSignup } from "@/components/newsletter-signup"
-import Image from "next/image"
-
 export function ArticlesSection() {
+  const wins = [
+    {
+      label: "Offer",
+      title: "携程前端训练营 AI 全栈直通 Offer",
+      detail: "完成酒店预订平台，从移动端到管理端再到后端接口形成完整闭环。",
+      color: "bg-white",
+    },
+    {
+      label: "Impact",
+      title: "Flipped 日活 1w+，UV 4k+",
+      detail: "参与沉浸式社交平台深度开发，处理视频通话、历史会话、举报、弱网重连和移动端兼容。",
+      color: "bg-[#ad4422] text-white",
+    },
+    {
+      label: "Performance",
+      title: "FCP 从 2s 优化到 0.69s",
+      detail: "通过图片懒加载、虚拟列表、防抖搜索和工具函数重构，减少 35% 内存占比。",
+      color: "bg-white",
+    },
+    {
+      label: "Awards",
+      title: "数学建模与奖学金",
+      detail: "美国大学生数学建模 H 奖、Mathercup 全国一等奖、国家励志奖学金、校二等奖学金、泰迪杯全国二等奖。",
+      color: "bg-[#00a0e2] text-white",
+    },
+  ]
+
   return (
     <section className="container mx-auto px-4 py-16 md:py-24">
       <div className="max-w-7xl mx-auto">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-12">
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold">文章与资讯</h2>
-          <Button
-            variant="outline"
-            className="border-[3px] border-[#0d277c] rounded-xl px-4 md:px-6 py-4 md:py-6 hover:bg-gray-50 bg-white font-semibold text-sm md:text-base w-full sm:w-auto"
-          >
-            <Pencil className="w-4 h-4 mr-2" />
-            浏览所有文章
-          </Button>
+        <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 mb-12">
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#0d277c]">
+            个人 <span className="bg-[#ad4422] text-white px-3 py-1 inline-block">成就</span>
+          </h2>
+          <p className="text-gray-600 text-base md:text-lg max-w-xl leading-relaxed">
+            用可量化结果说明交付能力，用持续学习说明成长斜率。
+          </p>
         </div>
 
-        <div className="grid md:grid-cols-[0.9fr_1.1fr] gap-6 mb-16">
-          <div className="group bg-white border-[3px] border-[#0d277c] rounded-3xl overflow-hidden hover:shadow-[8px_8px_0px_0px_rgba(13,39,124,1)] transition-all duration-300">
-            <div className="bg-gray-200 relative min-h-[220px] md:min-h-[320px] m-3 md:m-4 rounded-2xl overflow-hidden">
-              <span className="absolute top-3 right-3 md:top-4 md:right-4 inline-block bg-[#0d277c] text-white text-xs md:text-sm font-semibold px-3 py-1.5 md:px-4 md:py-2 rounded-lg z-10">
-                资源
-              </span>
-              <Image
-                src="/images/article-design-tools.png"
-                alt="设计工具插图"
-                fill
-                className="object-cover rounded-2xl transition-transform duration-500 ease-out group-hover:scale-110"
-              />
-            </div>
-            <div className="p-6 md:p-8">
-              <h3 className="text-xl md:text-2xl font-bold mb-4 md:mb-6">
-                2023年如何选择合适的設計工具？
-              </h3>
-              <div className="flex items-center gap-3 md:gap-4">
-                <div className="w-12 h-12 md:w-16 md:h-16 bg-[#00a0e2] border-2 border-[#0d277c] rounded-full overflow-hidden flex-shrink-0">
-                  <Image
-                    src="/images/me.png"
-                    alt="我的照片"
-                    width={64}
-                    height={64}
-                    className="object-cover"
-                  />
-                </div>
-                <div>
-                  <div className="font-bold text-base md:text-lg text-[#0d277c]">伽允</div>
-                  <div className="text-sm md:text-base text-gray-600">2022年10月28日</div>
-                </div>
+        <div className="grid md:grid-cols-2 gap-6">
+          {wins.map((win) => (
+            <article
+              key={win.title}
+              className={`${win.color} border-[3px] border-[#0d277c] rounded-3xl p-8 min-h-[250px] hover:shadow-[8px_8px_0px_0px_rgba(13,39,124,1)] transition-all duration-300`}
+            >
+              <div className={`text-sm font-bold mb-4 ${win.color === "bg-white" ? "text-[#ad4422]" : "text-white/75"}`}>
+                {win.label}
               </div>
-            </div>
-          </div>
-
-          <div className="space-y-6 md:space-y-8">
-            <div className="group bg-white border-[3px] border-[#0d277c] rounded-3xl overflow-hidden hover:shadow-[8px_8px_0px_0px_rgba(13,39,124,1)] transition-all duration-300">
-              <div className="flex flex-col sm:flex-row">
-                <div className="bg-gray-200 min-w-full sm:min-w-[200px] md:min-w-[280px] min-h-[180px] sm:min-h-[200px] relative m-0 sm:m-3 md:m-4 rounded-none sm:rounded-2xl overflow-hidden flex-shrink-0">
-                  <span className="absolute top-3 right-3 md:top-4 md:right-4 inline-block bg-[#0d277c] text-white text-xs font-semibold px-3 py-1.5 rounded-lg z-10">
-                    文章
-                  </span>
-                  <Image
-                    src="/images/article-font-sizes.png"
-                    alt="字体大小插图"
-                    fill
-                    className="object-cover sm:object-contain p-0 sm:p-3 md:p-4 rounded-none sm:rounded-2xl transition-transform duration-500 ease-out group-hover:scale-110"
-                  />
-                </div>
-                <div className="p-6 md:p-10 flex flex-col justify-center">
-                  <h3 className="text-lg md:text-2xl font-bold mb-3 md:mb-4">
-                    UI设计中的字体大小：完整指南
-                  </h3>
-                  <p className="text-gray-600 text-sm md:text-lg leading-relaxed">
-                    了解如何选择合适的字体大小来提升用户体验和可读性。
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div className="group bg-white border-[3px] border-[#0d277c] rounded-3xl overflow-hidden hover:shadow-[8px_8px_0px_0px_rgba(13,39,124,1)] transition-all duration-300">
-              <div className="flex flex-col sm:flex-row">
-                <div className="bg-gray-200 min-w-full sm:min-w-[200px] md:min-w-[280px] min-h-[180px] sm:min-h-[200px] relative m-0 sm:m-3 md:m-4 rounded-none sm:rounded-2xl overflow-hidden flex-shrink-0">
-                  <span className="absolute top-3 right-3 md:top-4 md:right-4 inline-block bg-[#0d277c] text-white text-xs font-semibold px-3 py-1.5 rounded-lg z-10">
-                    新闻
-                  </span>
-                  <Image
-                    src="/images/article-exercises.png"
-                    alt="练习插图"
-                    fill
-                    className="object-cover sm:object-contain p-0 sm:p-3 md:p-4 rounded-none sm:rounded-2xl transition-transform duration-500 ease-out group-hover:scale-110"
-                  />
-                </div>
-                <div className="p-6 md:p-10 flex flex-col justify-center">
-                  <h3 className="text-lg md:text-2xl font-bold mb-3 md:mb-4">
-                    成为UI/UX设计高手的6个实用练习
-                  </h3>
-                  <p className="text-gray-600 text-sm md:text-lg leading-relaxed">
-                    通过这些练习提升您的设计技能和实战能力。
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
+              <h3 className="text-2xl md:text-3xl font-bold mb-4 leading-tight">{win.title}</h3>
+              <p className={`text-base md:text-lg leading-relaxed font-medium ${win.color === "bg-white" ? "text-gray-600" : "text-white/85"}`}>
+                {win.detail}
+              </p>
+            </article>
+          ))}
         </div>
-
-        <NewsletterSignup />
       </div>
     </section>
   )
