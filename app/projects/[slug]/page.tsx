@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 
 import { DetailPage } from "@/components/detail-page"
+import { HotelProjectCaseStudy } from "@/components/hotel-project-case-study"
 import { Footer } from "@/components/footer"
 import { Navigation } from "@/components/navigation"
 import { experiences, getProject, projects } from "@/lib/content"
@@ -34,6 +35,16 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
   if (!project) {
     notFound()
+  }
+
+  if (project.slug === "yisu-hotel-platform") {
+    return (
+      <>
+        <Navigation />
+        <HotelProjectCaseStudy />
+        <Footer />
+      </>
+    )
   }
 
   const relatedExperience = project.relatedExperienceSlug

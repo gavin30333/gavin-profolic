@@ -17,10 +17,13 @@ export type Profile = {
   description: string
 }
 
+export type SkillVisual = "frontend" | "backend" | "agent" | "stability"
+
 export type SkillGroup = {
   title: string
   description: string
   accent: string
+  visual: SkillVisual
 }
 
 export type Strength = {
@@ -29,11 +32,15 @@ export type Strength = {
   color: string
 }
 
+export type ProjectVisual = "rwa" | "agent" | "hotel" | "social"
+
 export type Project = {
   slug: string
   title: string
   tag: string
   theme: string
+  visual: ProjectVisual
+  metrics: string[]
   stack: string[]
   summary: string
   highlights: string[]
@@ -84,24 +91,28 @@ export const education = [
 export const skills: SkillGroup[] = [
   {
     title: "前端与跨端",
+    visual: "frontend",
     description:
       "熟悉 Vue3、React、TypeScript、Taro、Umi、Vite 和 Webpack，能够处理复杂页面、移动端交互、虚拟列表、Canvas 报表与性能优化。",
     accent: "bg-[#00a0e2]",
   },
   {
     title: "后端与数据",
+    visual: "backend",
     description:
       "掌握 Java、Spring Boot 3、MyBatis-Plus、MySQL、PostgreSQL、Redis 和 Kafka，能完成接口、数据建模、缓存、异步链路、并发控制与幂等设计。",
     accent: "bg-[#0d277c]",
   },
   {
     title: "AI Agent 工程",
+    visual: "agent",
     description:
       "实践 MCP、Skill、RAG、Harness、Agent 评测、SDD/TDD，以及基于 SSE + Operation ID、Temporal 的异步状态与长任务编排。",
     accent: "bg-[#ad4422]",
   },
   {
     title: "工程化与稳定性",
+    visual: "stability",
     description:
       "具备 RWA 资产生命周期、Token 与多签、链上对账、限流降级、Sentry 监控、弱网重连、E2E 测试和线上可观测性经验。",
     accent: "bg-[#c65a34]",
@@ -138,6 +149,8 @@ export const strengths: Strength[] = [
 export const projects: Project[] = [
   {
     slug: "rwa-asset-platform",
+    visual: "rwa",
+    metrics: ["LCP 5s → 1.69s", "核心 QPS 80"],
     title: "RWA 资产数字化与资金管理平台",
     tag: "京东科技 / RWA 全栈",
     theme: "bg-[#0d277c]",
@@ -183,6 +196,8 @@ export const projects: Project[] = [
   },
   {
     slug: "alaya-agent-platform",
+    visual: "agent",
+    metrics: ["SSE + Operation ID", "Candidate → Human"],
     title: "Alaya 企业级 AI Agent 协作平台",
     tag: "京东科技 / AI Agent 全栈",
     theme: "bg-[#ad4422]",
@@ -229,6 +244,8 @@ export const projects: Project[] = [
   },
   {
     slug: "yisu-hotel-platform",
+    visual: "hotel",
+    metrics: ["C 端 + B 端 + API", "直通 Offer"],
     title: "易宿酒店预订平台",
     tag: "携程训练营 / AI 全栈",
     theme: "bg-[#00a0e2]",
@@ -261,6 +278,8 @@ export const projects: Project[] = [
   },
   {
     slug: "flipped-social-platform",
+    visual: "social",
+    metrics: ["DAU 1w+", "LCP -30%"],
     title: "Flipped 沉浸式社交平台",
     tag: "影石创新 / 移动端社交",
     theme: "bg-[#c65a34]",
