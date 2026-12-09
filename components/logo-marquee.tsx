@@ -1,13 +1,14 @@
 export function LogoMarquee() {
   const items = [
+    "AI 全栈",
     "React",
     "Vue3",
     "TypeScript",
-    "Taro",
     "Spring Boot",
     "AI Agent",
-    "Sentry",
-    "Redis",
+    "MCP / RAG",
+    "RWA / Web3",
+    "Kafka / Redis",
   ]
 
   return (

@@ -1,31 +1,31 @@
+import { strengths } from "@/lib/content"
+
 export function TestimonialsSection() {
   return (
-    <section className="container mx-auto px-4 py-16 md:py-24">
-      <div className="max-w-7xl mx-auto">
-        <div className="grid lg:grid-cols-[1.08fr_0.92fr] gap-8 items-stretch">
-          <div className="bg-white border-4 border-[#0d277c] rounded-3xl p-8 md:p-12 shadow-[8px_8px_0px_0px_rgba(13,39,124,1)]">
-            <h2 className="text-3xl md:text-5xl font-bold mb-6 leading-tight text-[#0d277c]">
-              成长 <span className="bg-[#00a0e2] text-white px-3 py-1 inline-block">底色</span>
-            </h2>
-            <p className="text-xl md:text-3xl leading-relaxed font-bold text-[#0d277c]">
-              我更偏长期主义：先把目标想清楚，再把能力补起来。转专业、项目训练和连续实习，让我逐渐形成了稳定交付、主动补课、重视线上质量的工作方式。
-            </p>
-          </div>
+    <section id="strengths" className="container mx-auto scroll-mt-8 px-4 py-16 md:py-24">
+      <div className="mx-auto max-w-7xl">
+        <div className="mb-12 max-w-3xl">
+          <h2 className="mb-4 text-3xl font-bold leading-tight text-[#0d277c] md:text-5xl">
+            个人 <span className="inline-block bg-[#ad4422] px-3 py-1 text-white">优势</span>
+          </h2>
+          <p className="text-base font-medium leading-relaxed text-gray-600 md:text-lg">
+            用真实业务经历说明全栈能力、工程判断和持续成长，而不是停留在工具清单。
+          </p>
+        </div>
 
-          <div className="grid gap-6">
-            <div className="bg-[#0d277c] text-white border-4 border-[#0d277c] rounded-3xl p-8">
-              <h3 className="text-2xl font-bold mb-3">家庭影响</h3>
-              <p className="text-white/85 leading-relaxed text-lg">
-                家庭带给我的影响是务实和责任感。做选择时我会看长期价值，不太只追短期光环。
-              </p>
-            </div>
-            <div className="bg-[#00a0e2] text-white border-4 border-[#0d277c] rounded-3xl p-8">
-              <h3 className="text-2xl font-bold mb-3">职业定位</h3>
-              <p className="text-white/90 leading-relaxed text-lg">
-                我希望成为能把技术学习、产品体验和业务交付连起来的前端工程师。
-              </p>
-            </div>
-          </div>
+        <div className="grid gap-6 md:grid-cols-2">
+          {strengths.map((strength, index) => (
+            <article
+              key={strength.title}
+              className={`${strength.color} rounded-3xl border-4 border-[#0d277c] p-8 shadow-[6px_6px_0px_0px_rgba(13,39,124,0.16)] md:p-10`}
+            >
+              <div className="mb-5 flex items-center justify-between gap-4">
+                <h3 className="text-2xl font-bold md:text-3xl">{strength.title}</h3>
+                <span className="text-sm font-bold opacity-60">{String(index + 1).padStart(2, "0")}</span>
+              </div>
+              <p className="text-base font-medium leading-relaxed opacity-85 md:text-lg md:leading-8">{strength.description}</p>
+            </article>
+          ))}
         </div>
       </div>
     </section>

@@ -5,6 +5,8 @@ import "./globals.css"
 
 import { Onest } from "next/font/google"
 
+import { profile } from "@/lib/content"
+
 // Initialize Onest font with weights 500 and 700
 const onest = Onest({
   subsets: ["latin"],
@@ -13,8 +15,8 @@ const onest = Onest({
 })
 
 export const metadata: Metadata = {
-  title: "陈家源 - 前端开发个人主页",
-  description: "陈家源的前端开发、AI Agent 全栈实践、实习经历与项目作品展示。",
+  title: `${profile.name} - ${profile.title}`,
+  description: profile.description,
   generator: "v0.app",
 }
 
